@@ -1,5 +1,6 @@
 package mn.edu.must.sqat;
 
+import static org.junit.jupiter.api.Assertions.assertAll;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertThrows;
 
@@ -74,8 +75,9 @@ class CalculatorTest {
     @Test
     @DisplayName("divide: бутархай хэсгийг 0 руу тайрна")
     void divideTruncatesTowardZero() {
-        assertEquals(3, calc.divide(7, 2));
-        assertEquals(-3, calc.divide(-7, 2));
+        assertAll(
+            () -> assertEquals(3, calc.divide(7, 2)),
+            () -> assertEquals(-3, calc.divide(-7, 2)));
     }
 
     @Test
@@ -102,5 +104,17 @@ class CalculatorTest {
     @DisplayName("divide: 0-ийг 0-д хуваахад ч IllegalArgumentException шидэнэ")
     void divideZeroByZeroThrows() {
         assertThrows(IllegalArgumentException.class, () -> calc.divide(0, 0));
+    }
+
+    @Test
+    @DisplayName("multiply: int-ийн хязгаараас хэтэрвэл үр дүн эргэж гарна (overflow)")
+    void multiplyOverflowWrapsAround() {
+        assertEquals(-2, calc.multiply(Integer.MAX_VALUE, 2));
+    }
+
+    @Test
+    @DisplayName("divide: Integer.MIN_VALUE / -1 нь overflow болж Integer.MIN_VALUE буцаана")
+    void divideMinValueByMinusOneOverflows() {
+        assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
 }

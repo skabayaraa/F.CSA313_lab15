@@ -31,6 +31,9 @@ public final class Calculator {
     /**
      * Хоёр бүхэл тооны хуваалт (бутархай хэсгийг 0 руу тайрна: 7 / 2 = 3, -7 / 2 = -3).
      *
+     * <p>Цорын ганц overflow тохиолдол: {@code divide(Integer.MIN_VALUE, -1)} нь 2^31 биш
+     * {@code Integer.MIN_VALUE}-г буцаана (add, subtract, multiply-ийн адил exception шидэхгүй).</p>
+     *
      * @param a хуваагдагч
      * @param b хуваагч, 0 байж болохгүй
      * @return a / b
