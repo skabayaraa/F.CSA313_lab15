@@ -117,4 +117,22 @@ class CalculatorTest {
     void divideMinValueByMinusOneOverflows() {
         assertEquals(Integer.MIN_VALUE, calc.divide(Integer.MIN_VALUE, -1));
     }
+
+    @Test
+    @DisplayName("percentOf: энгийн тохиолдол")
+    void percentOfBasic() {
+        assertEquals(50.0, calc.percentOf(1, 2), 0.0001);
+    }
+
+    @Test
+    @DisplayName("percentOf: бутархай хувь")
+    void percentOfFraction() {
+        assertEquals(12.5, calc.percentOf(25, 200), 0.0001);
+    }
+
+    @Test
+    @DisplayName("percentOf: хуваагч 0 үед 0 буцаана")
+    void percentOfZeroDivisor() {
+        assertEquals(0.0, calc.percentOf(5, 0), 0.0001);
+    }
 }
