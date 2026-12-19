@@ -156,3 +156,29 @@ PR #2: https://github.com/skabayaraa/F.CSA313_lab15/pull/2 (squash merge)
 ## Дүгнэлт
 
 Review нь CI-ийн барьж чадахгүй зүйлсийг олсон: `divide(Integer.MIN_VALUE, -1)`-ийн overflow ба `multiply`-ийн overflow бол хамралт 100%, бүх тест ногоон байхад ч мэдэгдэхгүй үлдэх хязгаарын утгын цоорхой байсан — CI зөвхөн бидний бичсэн тестийг л ажиллуулдаг. Харин CI хүний амархан алгасдаг механик зүйлсийг тасралтгүй, алдаагүй барьсан: `*`, `/` орчмын зай, `{}`-гүй `if`, нэршил гэх мэт 6 зөрчлийг нэг ч алгасалгүй заасан, мөн тестгүй 3 мөрийг 0.70 гэсэн тоогоор илрүүлсэн. AI review хурдан эхний шүүлтүүр болсон ч олдворын ~29% нь худал дохио байсан тул олдвор бүрийг шүүж, үндэслэлтэй хүлээн авах/няцаах нь хүний ажил хэвээр байна. "Жижиг PR, түргэн эргэлт" зарчим батлагдсан: PR #2-ын өөрчлөлт хэдхэн мөр байсан тул улаан CI бүрийн шалтгааныг нэг харцаар олж, хэдхэн минутад засаж чадсан. Мөн хамгаалагдсан `main` нь "түр зуур шууд push хийчихье" гэх уруу таталтыг бүрмөсөн арилгаж, бүх өөрчлөлт (тайлан ч) ижил шалгалтаар орох баталгаа өгсөн. Commit бүрийн Checks түүх PR-д хадгалагддаг нь алдаа хэзээ, яагаад гарсныг дараа нь нотлох баримт болж байна. Энэ процессыг (хамгаалагдсан main + CI хаалга + checklist-тэй review) курсын төслүүддээ, ялангуяа багаар ажиллахдаа заавал хэрэглэнэ.
+
+## Commit түүх (ажлын урсгал)
+
+`main` хамгаалагдсан тул өөрчлөлт бүр feature branch → PR → CI → squash merge замаар орсон. `main` дээр PR бүр нэг squash commit болж харагдах ба PR доторх commit бүр (Checks-ийн хамт) feature branch-д хадгалагдаж байна — branch-уудыг устгаагүй. `git log --all --graph --oneline`:
+
+```text
+* docs: lab 15 report (#3)                                  <- main
+| * docs: lab 15 report in README                           (docs/report)
+|/
+* feat: percentOf with tests (#2)                           <- main
+| * test: cover percentOf including the zero-divisor branch (feature/percent)  ✅ build
+| * style: fix checkstyle violations in percentOf                              ❌ build (JaCoCo)
+| * feat: percent (deliberately bad)                                           ❌ build (Checkstyle)
+|/
+* feat: multiply and divide with tests (#1)                 <- main
+| * docs: add tool versions of the Linux environment used for later logs       ✅ build
+| * test: cover overflow edge cases and group truncation asserts (review #1-#3) ✅ build
+| * docs: add log of rejected direct push to main                              ✅ build
+| * docs: add student info and tool versions to README
+| * feat: multiply and divide with tests
+| * docs: add build results of the starter project          (feature/multiply-divide)
+|/
+* chore: starter project with CI gates                      <- main (анхны push)
+```
+
+PR #1-ийн эхний гурван commit-д Checks байхгүй нь CI зөвхөн `pull_request` ба `main` руу push хийхэд ажилладагтай холбоотой: эдгээр нь PR нээгдэхээс өмнө push хийгдсэн. PR нээгдсэнээс хойшхи commit бүр `build` шалгалттай.
